@@ -20,16 +20,22 @@ body {
 /* Flex row group  */
 header,
 .hero,
-ul {
+ul,
+.cto-container {
   display: flex;
 }
 
 /* Flex column group */
 body,
+main,
+.information,
 .left-hero,
-.information ul li {
+.call-to-action,
+.information ul li,
+.quote {
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 
 /* Default padding group */
@@ -37,13 +43,15 @@ header,
 .hero,
 .information,
 .quote,
+.call-to-action,
 footer {
-  padding: 10px 15vw;
+  padding: 10px 30vw;
 }
 
 header {
   justify-content: space-between;
   align-items: center;
+  padding-top: 24px;
 
   .logo {
     font-size: 24px;
@@ -71,7 +79,7 @@ footer {
 
 header,
 footer {
-  height: 60px;
+  height: 80px;
 }
 
 main {
@@ -79,9 +87,6 @@ main {
 }
 
 .hero {
-  padding-top: 46px;
-  padding-bottom: 46px;
-
   .left-hero {
     flex: 1;
 
@@ -104,9 +109,9 @@ main {
     flex: 1;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
 
-    .img-placeholder {
+    img {
       border-radius: 10px;
     }
   }
@@ -125,14 +130,15 @@ h1 {
 .information ul li {
   align-items: center;
   text-align: center;
-  width: 150px;
+  font-size: 14px;
+  width: 130px;
   gap: 5px;
 }
 
 .information .img-placeholder {
   border: 3px solid var(--bg-color-blue);
-  width: 150px;
-  height: 150px;
+  width: 130px;
+  height: 130px;
   border-radius: 10px;
 }
 
@@ -140,4 +146,68 @@ h2 {
   text-align: center;
   margin-top: 24px;
   margin-bottom: 24px;
+}
+
+.quote {
+  background-color: var(--text-color-medium);
+}
+
+.quote div {
+  max-width: 750px;
+  margin: auto;
+}
+
+.quote-text {
+  font-size: 36px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text-color-dark);
+}
+
+.quote-by {
+  text-align: right;
+  font-weight: 900;
+}
+
+.call-to-action,
+.quote,
+.information,
+.hero {
+  padding-bottom: 36px;
+  padding-top: 36px;
+  flex: 1 0 auto;
+}
+
+.cto-container {
+  background-color: var(--bg-color-blue);
+  margin-top: 46px;
+  margin-bottom: 46px;
+  padding: 36px 0;
+  border-radius: 10px;
+
+  align-items: center;
+  justify-content: space-around;
+
+  color: var(--text-color-light);
+
+  button {
+    background-color: var(--bg-color-blue);
+    border: 1px solid white;
+    padding: 3px 16px;
+    border-radius: 5px;
+    color: var(--text-color-light);
+  }
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0px;
+
+  p {
+    color: var(--text-color-medium);
+    margin-top: 24px;
+    margin-bottom: 14px;
+  }
 }
