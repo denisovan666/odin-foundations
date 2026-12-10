@@ -26,7 +26,8 @@ ul {
 
 /* Flex column group */
 body,
-.left-hero {
+.left-hero,
+.information ul li {
   display: flex;
   flex-direction: column;
 }
@@ -34,6 +35,8 @@ body,
 /* Default padding group */
 header,
 .hero,
+.information,
+.quote,
 footer {
   padding: 10px 15vw;
 }
@@ -103,7 +106,7 @@ main {
     align-items: center;
     justify-content: center;
 
-    img {
+    .img-placeholder {
       border-radius: 10px;
     }
   }
@@ -113,4 +116,28 @@ h1 {
   font-size: 48px;
   font-weight: 900;
   color: var(--text-color-light);
+}
+
+.information ul {
+  justify-content: center;
+}
+
+.information ul li {
+  align-items: center;
+  text-align: center;
+  width: 150px;
+  gap: 5px;
+}
+
+.information .img-placeholder {
+  border: 3px solid var(--bg-color-blue);
+  width: 150px;
+  height: 150px;
+  border-radius: 10px;
+}
+
+h2 {
+  text-align: center;
+  margin-top: 24px;
+  margin-bottom: 24px;
 }
