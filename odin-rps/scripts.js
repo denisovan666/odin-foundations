@@ -15,19 +15,12 @@ function getComputerChoice() {
 function validatePlayerChoice(playerChoice) {
   const alertMsg = 'You can chose between rock, paper and scissors.';
 
-  if (!playerChoice) {
-    alert(alertMsg);
-    return false;
+  // IF player choice is valid
+  if (playerChoice && CHOICES.includes(playerChoice.toLowerCase())) {
+    return true;
   }
 
-  // ITERATE trough choices and look for valid choice
-  for (let choice of CHOICES) {
-    if (choice === playerChoice.toLowerCase()) {
-      return true;
-    }
-  }
-
-  // IF player made invalid choice
+  // CASE player made invalid choice
   alert(alertMsg);
   return false;
 }
