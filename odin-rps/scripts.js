@@ -1,4 +1,6 @@
 const CHOICES = ['rock', 'paper', 'scissors'];
+let playerScore = 0;
+let computerScore = 0;
 
 // GET random computer choice of rock, paper or scissors
 function getComputerChoice() {
@@ -16,6 +18,7 @@ function validatePlayerChoice(playerChoice) {
     }
   }
 
+  alert('You can chose between rock, paper and scissors.');
   return false;
 }
 
@@ -24,6 +27,23 @@ function getPlayerChoice() {
   const playerChoice = prompt('Chose your weapon!');
 
   if (validatePlayerChoice(playerChoice)) {
-    return playerChoice;
+    return playerChoice.toLowerCase();
+  }
+}
+
+// PLAY single round of game
+function playRound(playerChoice, computerChoice) {
+  if (playerChoice === computerChoice) {
+    console.log('This round ended with draw.');
+  } else if (
+    (playerChoice === 'rock' && computerChoice === 'scissors') ||
+    (playerChoice === 'paper' && computerChoice === 'rock') ||
+    (playerChoice === 'scissors' && computerChoice === 'paper')
+  ) {
+    console.log('You have won this round.');
+    playerScore++;
+  } else {
+    console.log('You have lost this round.');
+    computerScore++;
   }
 }
