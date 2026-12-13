@@ -6,3 +6,15 @@ function getComputerChoice() {
 
   return CHOICES[randomChoiceIdx];
 }
+
+// VALIDATE player choice
+function validatePlayerChoice(playerChoice) {
+  // ITERATE trough choices and look for valid choice
+  for (let choice of CHOICES) {
+    if (choice === playerChoice.toLowerCase()) {
+      return true;
+    }
+  }
+
+  return false;
+}
