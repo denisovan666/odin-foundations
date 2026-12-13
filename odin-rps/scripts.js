@@ -1,4 +1,6 @@
 const CHOICES = ['rock', 'paper', 'scissors'];
+
+let roundCount = 0;
 let playerScore = 0;
 let computerScore = 0;
 
@@ -11,6 +13,13 @@ function getComputerChoice() {
 
 // VALIDATE player choice
 function validatePlayerChoice(playerChoice) {
+  const alertMsg = 'You can chose between rock, paper and scissors.';
+
+  if (!playerChoice) {
+    alert(alertMsg);
+    return false;
+  }
+
   // ITERATE trough choices and look for valid choice
   for (let choice of CHOICES) {
     if (choice === playerChoice.toLowerCase()) {
@@ -18,7 +27,8 @@ function validatePlayerChoice(playerChoice) {
     }
   }
 
-  alert('You can chose between rock, paper and scissors.');
+  // IF player made invalid choice
+  alert(alertMsg);
   return false;
 }
 
@@ -32,18 +42,34 @@ function getPlayerChoice() {
 }
 
 // PLAY single round of game
-function playRound(playerChoice, computerChoice) {
-  if (playerChoice === computerChoice) {
-    console.log('This round ended with draw.');
+function playRound() {
+  let playerChoice = getPlayerChoice();
+  let computerChoice = getComputerChoice();
+
+  // If player exited prompt without entering value
+  if (!playerChoice) {
+    return;
+  } else if (playerChoice === computerChoice) {
+    roundCount++;
+    console.log(`This round ended with draw.`);
   } else if (
     (playerChoice === 'rock' && computerChoice === 'scissors') ||
     (playerChoice === 'paper' && computerChoice === 'rock') ||
     (playerChoice === 'scissors' && computerChoice === 'paper')
   ) {
-    console.log('You have won this round.');
+    roundCount++;
     playerScore++;
+    console.log(`You have won this round.`);
   } else {
-    console.log('You have lost this round.');
+    roundCount++;
     computerScore++;
+    console.log(`You have lost this round.`);
+  }
+}
+
+// PLAY full game of 5 rounds
+function playGame() {
+  for (roundCount; roundCount < 5; ) {
+    playRound();
   }
 }
