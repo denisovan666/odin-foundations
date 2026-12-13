@@ -72,6 +72,8 @@ function playGame() {
   for (roundCount; roundCount < 5; ) {
     playRound();
   }
+
+  declareWinner();
 }
 
 // RETURN game score and round count to console
@@ -82,3 +84,16 @@ function returnGameState() {
     Computer score: ${computerScore}
     `;
 }
+
+// DECLARE winner of the game
+function declareWinner() {
+  if (computerScore > playerScore) {
+    alert('Computer has won the game, good luck next time!');
+  } else if (computerScore < playerScore) {
+    alert('Player has won the game, good job!');
+  } else {
+    alert('Game ended with draw.');
+  }
+}
+
+playGame();
