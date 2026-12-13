@@ -34,7 +34,7 @@ function validatePlayerChoice(playerChoice) {
 
 // GET player choice
 function getPlayerChoice() {
-  const playerChoice = prompt('Chose your weapon!');
+  const playerChoice = prompt(`Chose your weapon!${returnGameState()}`);
 
   if (validatePlayerChoice(playerChoice)) {
     return playerChoice.toLowerCase();
@@ -46,24 +46,24 @@ function playRound() {
   let playerChoice = getPlayerChoice();
   let computerChoice = getComputerChoice();
 
-  // If player exited prompt without entering value
-  if (!playerChoice) {
-    return;
-  } else if (playerChoice === computerChoice) {
-    roundCount++;
-    console.log(`This round ended with draw.${returnGameState()}`);
-  } else if (
-    (playerChoice === 'rock' && computerChoice === 'scissors') ||
-    (playerChoice === 'paper' && computerChoice === 'rock') ||
-    (playerChoice === 'scissors' && computerChoice === 'paper')
-  ) {
-    roundCount++;
-    playerScore++;
-    console.log(`You have won this round.${returnGameState()}`);
-  } else {
-    roundCount++;
-    computerScore++;
-    console.log(`You have lost this round.${returnGameState()}`);
+  // If choice have been made
+  if (playerChoice) {
+    if (playerChoice === computerChoice) {
+      roundCount++;
+      console.log(`This round ended with draw.${returnGameState()}`);
+    } else if (
+      (playerChoice === 'rock' && computerChoice === 'scissors') ||
+      (playerChoice === 'paper' && computerChoice === 'rock') ||
+      (playerChoice === 'scissors' && computerChoice === 'paper')
+    ) {
+      roundCount++;
+      playerScore++;
+      console.log(`You have won this round.${returnGameState()}`);
+    } else {
+      roundCount++;
+      computerScore++;
+      console.log(`You have lost this round.${returnGameState()}`);
+    }
   }
 }
 
@@ -76,10 +76,10 @@ function playGame() {
   declareWinner();
 }
 
-// RETURN game score and round count to console
+// RETURN game score and round count
 function returnGameState() {
   return `
-    Current round: ${roundCount}
+    Current round: ${roundCount + 1}
     Player score: ${playerScore}
     Computer score: ${computerScore}
     `;
