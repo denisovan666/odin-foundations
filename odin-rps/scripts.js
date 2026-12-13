@@ -18,3 +18,12 @@ function validatePlayerChoice(playerChoice) {
 
   return false;
 }
+
+// GET player choice
+function getPlayerChoice() {
+  const playerChoice = prompt('Chose your weapon!');
+
+  if (validatePlayerChoice(playerChoice)) {
+    return playerChoice;
+  }
+}
