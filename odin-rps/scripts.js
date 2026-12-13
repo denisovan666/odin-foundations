@@ -1,6 +1,6 @@
 const CHOICES = ['rock', 'paper', 'scissors'];
 
-let roundCount = 0;
+let currRound = 0;
 let playerScore = 0;
 let computerScore = 0;
 
@@ -49,18 +49,18 @@ function playRound() {
   // If choice have been made
   if (playerChoice) {
     if (playerChoice === computerChoice) {
-      roundCount++;
+      currRound++;
       console.log(`This round ended with draw.${returnGameState()}`);
     } else if (
       (playerChoice === 'rock' && computerChoice === 'scissors') ||
       (playerChoice === 'paper' && computerChoice === 'rock') ||
       (playerChoice === 'scissors' && computerChoice === 'paper')
     ) {
-      roundCount++;
+      currRound++;
       playerScore++;
       console.log(`You have won this round.${returnGameState()}`);
     } else {
-      roundCount++;
+      currRound++;
       computerScore++;
       console.log(`You have lost this round.${returnGameState()}`);
     }
@@ -69,7 +69,7 @@ function playRound() {
 
 // PLAY full game of 5 rounds
 function playGame() {
-  for (roundCount; roundCount < 5; ) {
+  for (currRound; currRound < 5; ) {
     playRound();
   }
 
@@ -79,7 +79,7 @@ function playGame() {
 // RETURN game score and round count
 function returnGameState() {
   return `
-    Current round: ${roundCount + 1}
+    Current round: ${currRound + 1}
     Player score: ${playerScore}
     Computer score: ${computerScore}
     `;
@@ -95,5 +95,3 @@ function declareWinner() {
     alert('Game ended with draw.');
   }
 }
-
-playGame();
