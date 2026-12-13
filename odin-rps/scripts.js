@@ -51,7 +51,7 @@ function playRound() {
     return;
   } else if (playerChoice === computerChoice) {
     roundCount++;
-    console.log(`This round ended with draw.`);
+    console.log(`This round ended with draw.${returnGameState()}`);
   } else if (
     (playerChoice === 'rock' && computerChoice === 'scissors') ||
     (playerChoice === 'paper' && computerChoice === 'rock') ||
@@ -59,11 +59,11 @@ function playRound() {
   ) {
     roundCount++;
     playerScore++;
-    console.log(`You have won this round.`);
+    console.log(`You have won this round.${returnGameState()}`);
   } else {
     roundCount++;
     computerScore++;
-    console.log(`You have lost this round.`);
+    console.log(`You have lost this round.${returnGameState()}`);
   }
 }
 
@@ -72,4 +72,13 @@ function playGame() {
   for (roundCount; roundCount < 5; ) {
     playRound();
   }
+}
+
+// RETURN game score and round count to console
+function returnGameState() {
+  return `
+    Current round: ${roundCount}
+    Player score: ${playerScore}
+    Computer score: ${computerScore}
+    `;
 }
