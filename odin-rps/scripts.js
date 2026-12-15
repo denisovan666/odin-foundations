@@ -14,7 +14,7 @@ function getComputerChoice() {
 // VALIDATE player choice
 function validatePlayerChoice(playerChoice) {
   // IF player choice is valid
-  if (playerChoice && CHOICES.includes(playerChoice.toLowerCase())) {
+  if (playerChoice && CHOICES.includes(playerChoice.toLowerCase().trim())) {
     return true;
   }
 
@@ -28,7 +28,7 @@ function getPlayerChoice() {
   const playerChoice = prompt(`Chose your weapon!${returnGameState()}`);
 
   if (validatePlayerChoice(playerChoice)) {
-    return playerChoice.toLowerCase();
+    return playerChoice.toLowerCase().trim();
   }
 }
 
@@ -103,5 +103,3 @@ function restartGame() {
     alert('You have canceled new game, to paly again reload the page.');
   }
 }
-
-// playGame();
