@@ -65,6 +65,7 @@ function playGame() {
   }
 
   declareWinner();
+  restartGame();
 }
 
 // RETURN game score and round count
@@ -76,7 +77,7 @@ function returnGameState() {
     `;
 }
 
-// DECLARE winner of the game
+// ALERT winner of the game
 function declareWinner() {
   if (computerScore > playerScore) {
     alert('Computer has won the game, good luck next time!');
@@ -86,3 +87,21 @@ function declareWinner() {
     alert('Game ended with draw.');
   }
 }
+
+// GET user input about new game decision
+function restartGame() {
+  let doUserWantsToPlayAgain = confirm('Do you want to play again?');
+
+  // RESET game state
+  currRound = 0;
+  playerScore = 0;
+  computerScore = 0;
+
+  if (doUserWantsToPlayAgain) {
+    playGame();
+  } else {
+    alert('You have canceled new game, to paly again reload the page.');
+  }
+}
+
+// playGame();
