@@ -4,26 +4,23 @@ let currRound = 0;
 let playerScore = 0;
 let computerScore = 0;
 
-// GET random computer choice of rock, paper or scissors
+// Get random computer choice fo rock, paper or scissors from CHOICES array
 function getComputerChoice() {
   const randomChoiceIdx = Math.floor(Math.random() * 3);
 
   return CHOICES[randomChoiceIdx];
 }
 
-// VALIDATE player choice
+// Validates player input before sending it to getPlayerChoice function
 function validatePlayerChoice(playerChoice) {
-  // IF player choice is valid
+  // If player made one of available choices return true
   if (playerChoice && CHOICES.includes(playerChoice.toLowerCase().trim())) {
     return true;
   }
-
-  // CASE player made invalid choice
   alert('You can chose between rock, paper and scissors.');
   return false;
 }
 
-// GET player choice
 function getPlayerChoice() {
   const playerChoice = prompt(`Chose your weapon!${returnGameState()}`);
 
@@ -32,13 +29,14 @@ function getPlayerChoice() {
   }
 }
 
-// PLAY single round of game
+// Plays single round of rps game
 function playRound() {
   let playerChoice = getPlayerChoice();
   let computerChoice = getComputerChoice();
 
-  // If choice have been made
+  // If player didn't cancel prompt continue with execution
   if (playerChoice) {
+    // Conditionals to determine winner of current round
     if (playerChoice === computerChoice) {
       currRound++;
       console.log(`This round ended with draw.${returnGameState()}`);
@@ -58,7 +56,9 @@ function playRound() {
   }
 }
 
-// PLAY full game of 5 rounds
+/* Executes 5 round of rps game inside of for loop,
+after declares winner of game inside of alert window and
+offers player an option to reset game */
 function playGame() {
   for (currRound; currRound < 5; ) {
     playRound();
@@ -68,7 +68,6 @@ function playGame() {
   restartGame();
 }
 
-// RETURN game score and round count
 function returnGameState() {
   return `
     Current round: ${currRound + 1}
@@ -77,7 +76,6 @@ function returnGameState() {
     `;
 }
 
-// ALERT winner of the game
 function declareWinner() {
   if (computerScore > playerScore) {
     alert('Computer has won the game, good luck next time!');
@@ -88,11 +86,9 @@ function declareWinner() {
   }
 }
 
-// GET user input about new game decision
 function restartGame() {
   let doUserWantsToPlayAgain = confirm('Do you want to play again?');
 
-  // RESET game state
   currRound = 0;
   playerScore = 0;
   computerScore = 0;
