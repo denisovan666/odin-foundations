@@ -20,7 +20,7 @@ document.querySelectorAll('.player-choice').forEach((btn) => {
   btn.addEventListener('click', playRound);
 });
 
-function updateGameUi(roundWinner) {
+function updateGameUi(roundWinner = '') {
   let currRoundUi = document.getElementById('current-round');
   let playerScoreUi = document.getElementById('player-score');
   let computerScoreUi = document.getElementById('computer-score');
@@ -59,7 +59,7 @@ function resetGame() {
   computerScore = 0;
   isGameOn = true;
 
-  updateGameUi('');
+  updateGameUi();
   currentRoundState.textContent = '';
   computerChoiceUi.textContent = '';
 }
@@ -130,6 +130,6 @@ function playRound(e) {
 
   if (currRound === 5) {
     isGameOn = false;
-    updateGameUi('');
+    updateGameUi();
   }
 }
