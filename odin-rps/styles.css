@@ -10,7 +10,7 @@
 }
 
 #game-container {
-  display: flex;
+  display: none;
   justify-content: space-around;
 }
 

@@ -1,10 +1,27 @@
 const CHOICES = ['rock', 'paper', 'scissors'];
 
+// Games state variables
 let currRound = 0;
 let playerScore = 0;
 let computerScore = 0;
+let isGameOn = false;
 
-// Get random computer choice fo rock, paper or scissors from CHOICES array
+document.getElementById('start-btn').addEventListener('click', startGame);
+// Select all buttons for player choice
+document.querySelectorAll('.player-choice').forEach((btn) => {
+  btn.addEventListener('click', playRound);
+});
+
+// Change ui of game and start game
+function startGame() {
+  let startContainer = document.getElementById('start-container');
+  let gameContainer = document.getElementById('game-container');
+
+  startContainer.style.display = 'none';
+  gameContainer.style.display = 'flex';
+}
+
+// Get random computer choice of rock, paper or scissors from CHOICES array
 function getComputerChoice() {
   const randomChoiceIdx = Math.floor(Math.random() * 3);
 
@@ -21,8 +38,8 @@ function validatePlayerChoice(playerChoice) {
   return false;
 }
 
-function getPlayerChoice() {
-  const playerChoice = prompt(`Chose your weapon!${returnGameState()}`);
+function getPlayerChoice(e) {
+  const playerChoice = e.target.id; // Button click event target id value
 
   if (validatePlayerChoice(playerChoice)) {
     return playerChoice.toLowerCase().trim();
@@ -30,8 +47,8 @@ function getPlayerChoice() {
 }
 
 // Plays single round of rps game
-function playRound() {
-  let playerChoice = getPlayerChoice();
+function playRound(e) {
+  let playerChoice = getPlayerChoice(e);
   let computerChoice = getComputerChoice();
 
   // If player didn't cancel prompt continue with execution
@@ -39,7 +56,6 @@ function playRound() {
     // Conditionals to determine winner of current round
     if (playerChoice === computerChoice) {
       currRound++;
-      console.log(`This round ended with draw.${returnGameState()}`);
     } else if (
       (playerChoice === 'rock' && computerChoice === 'scissors') ||
       (playerChoice === 'paper' && computerChoice === 'rock') ||
@@ -47,11 +63,9 @@ function playRound() {
     ) {
       currRound++;
       playerScore++;
-      console.log(`You have won this round.${returnGameState()}`);
     } else {
       currRound++;
       computerScore++;
-      console.log(`You have lost this round.${returnGameState()}`);
     }
   }
 }
@@ -66,14 +80,6 @@ function playGame() {
 
   declareWinner();
   restartGame();
-}
-
-function returnGameState() {
-  return `
-    Current round: ${currRound + 1}
-    Player score: ${playerScore}
-    Computer score: ${computerScore}
-    `;
 }
 
 function declareWinner() {

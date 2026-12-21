@@ -19,23 +19,23 @@
       <div id="player-score-container">
         <p>Make your choice!</p>
         <ul>
-          <li><button id="rock">Rock</button></li>
-          <li><button id="paper">Paper</button></li>
-          <li><button id="scissors">Scissors</button></li>
+          <li><button class="player-choice" id="rock">Rock</button></li>
+          <li><button class="player-choice" id="paper">Paper</button></li>
+          <li><button class="player-choice" id="scissors">Scissors</button></li>
         </ul>
       </div>
 
       <div id="game-state-container">
-        <p id="current-round">Current round:</p>
-        <p id="player-score">Player score:</p>
-        <p id="computer-score">Computer score:</p>
-        <p id="game-winner">won the game</p>
-        <button id="reset-btn">Restart game</button>
+        <p>Current round: <span id="current-round">1</span></p>
+        <p>Player score: <span id="player-score">0</span></p>
+        <p>Computer score:<span id="computer-score">0</span></p>
+        <p id="game-winner"></p>
+        <button hidden id="reset-btn">Restart game</button>
       </div>
 
       <div id="computer-score-container">
         <p id="initial-computer-text">Computer is waiting for your choice.</p>
-        <p id="computer-choice">Computer choose:</p>
+        <p hidden id="computer-choice">Computer choose:</p>
       </div>
     </div>
   </body>
