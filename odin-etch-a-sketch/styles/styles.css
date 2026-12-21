@@ -1,0 +1,10 @@
+* {
+  box-sizing: border-box;
+}
+
+.grid-container {
+  border-radius: 2px;
+  display: flex;
+  outline: 3px solid blue;
+  flex-wrap: wrap;
+}
