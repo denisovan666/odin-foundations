@@ -6,11 +6,63 @@ let playerScore = 0;
 let computerScore = 0;
 let isGameOn = false;
 
+// Ui variables
+let resetGameBtn = document.getElementById('reset-btn');
+let computerChoiceUi = document.getElementById('computer-choice');
+// Node to announcement text who has won this round/game
+let currentRoundState = document.getElementById('current-round-state');
+
+// Event attached to start button to start game
 document.getElementById('start-btn').addEventListener('click', startGame);
+resetGameBtn.addEventListener('click', resetGame);
 // Select all buttons for player choice
 document.querySelectorAll('.player-choice').forEach((btn) => {
   btn.addEventListener('click', playRound);
 });
+
+function updateGameUi(roundWinner) {
+  let currRoundUi = document.getElementById('current-round');
+  let playerScoreUi = document.getElementById('player-score');
+  let computerScoreUi = document.getElementById('computer-score');
+
+  currRoundUi.textContent = currRound;
+  playerScoreUi.textContent = playerScore;
+  computerScoreUi.textContent = computerScore;
+
+  if (isGameOn) {
+    switch (roundWinner) {
+      case 'player':
+        currentRoundState.textContent = 'Player won this round.';
+        break;
+      case 'computer':
+        currentRoundState.textContent = 'Computer won this round.';
+        break;
+      default:
+        currentRoundState.textContent = 'Round ended with draw.';
+    }
+  } else if (!isGameOn && currRound === 5) {
+    if (playerScore > computerScore) {
+      currentRoundState.textContent = 'You have won this game.';
+    } else if (playerScore < computerScore) {
+      currentRoundState.textContent = 'Computer has won this game.';
+    } else {
+      currentRoundState.textContent = 'Game ended with draw.';
+    }
+
+    resetGameBtn.hidden = false;
+  }
+}
+
+function resetGame() {
+  currRound = 0;
+  playerScore = 0;
+  computerScore = 0;
+  isGameOn = true;
+
+  updateGameUi('');
+  currentRoundState.textContent = '';
+  computerChoiceUi.textContent = '';
+}
 
 // Change ui of game and start game
 function startGame() {
@@ -19,6 +71,8 @@ function startGame() {
 
   startContainer.style.display = 'none';
   gameContainer.style.display = 'flex';
+
+  isGameOn = true;
 }
 
 // Get random computer choice of rock, paper or scissors from CHOICES array
@@ -52,10 +106,11 @@ function playRound(e) {
   let computerChoice = getComputerChoice();
 
   // If player didn't cancel prompt continue with execution
-  if (playerChoice) {
+  if (playerChoice && isGameOn) {
     // Conditionals to determine winner of current round
     if (playerChoice === computerChoice) {
       currRound++;
+      updateGameUi('draw');
     } else if (
       (playerChoice === 'rock' && computerChoice === 'scissors') ||
       (playerChoice === 'paper' && computerChoice === 'rock') ||
@@ -63,45 +118,18 @@ function playRound(e) {
     ) {
       currRound++;
       playerScore++;
+      updateGameUi('player');
     } else {
       currRound++;
       computerScore++;
+      updateGameUi('computer');
     }
-  }
-}
 
-/* Executes 5 round of rps game inside of for loop,
-after declares winner of game inside of alert window and
-offers player an option to reset game */
-function playGame() {
-  for (currRound; currRound < 5; ) {
-    playRound();
+    computerChoiceUi.textContent = `Computer choose: ${computerChoice}`;
   }
 
-  declareWinner();
-  restartGame();
-}
-
-function declareWinner() {
-  if (computerScore > playerScore) {
-    alert('Computer has won the game, good luck next time!');
-  } else if (computerScore < playerScore) {
-    alert('Player has won the game, good job!');
-  } else {
-    alert('Game ended with draw.');
-  }
-}
-
-function restartGame() {
-  let doUserWantsToPlayAgain = confirm('Do you want to play again?');
-
-  currRound = 0;
-  playerScore = 0;
-  computerScore = 0;
-
-  if (doUserWantsToPlayAgain) {
-    playGame();
-  } else {
-    alert('You have canceled new game, to paly again reload the page.');
+  if (currRound === 5) {
+    isGameOn = false;
+    updateGameUi('');
   }
 }

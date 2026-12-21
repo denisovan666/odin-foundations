@@ -36,3 +36,7 @@ ul {
 p {
   margin-bottom: 8px;
 }
+
+#current-round-state {
+  font-size: 24px;
+}
