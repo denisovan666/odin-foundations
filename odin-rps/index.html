@@ -4,7 +4,39 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rock paper scissors</title>
-    <script src="scripts.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="scripts.js" defer></script>
   </head>
-  <body></body>
+  <body>
+    <h1>The game of rock, paper, scissors!</h1>
+
+    <div id="start-container">
+      <p>Are you ready to play?</p>
+      <button id="start-btn">Start game</button>
+    </div>
+
+    <div id="game-container">
+      <div id="player-score-container">
+        <p>Make your choice!</p>
+        <ul>
+          <li><button id="rock">Rock</button></li>
+          <li><button id="paper">Paper</button></li>
+          <li><button id="scissors">Scissors</button></li>
+        </ul>
+      </div>
+
+      <div id="game-state-container">
+        <p id="current-round">Current round:</p>
+        <p id="player-score">Player score:</p>
+        <p id="computer-score">Computer score:</p>
+        <p id="game-winner">won the game</p>
+        <button id="reset-btn">Restart game</button>
+      </div>
+
+      <div id="computer-score-container">
+        <p id="initial-computer-text">Computer is waiting for your choice.</p>
+        <p id="computer-choice">Computer choose:</p>
+      </div>
+    </div>
+  </body>
 </html>
