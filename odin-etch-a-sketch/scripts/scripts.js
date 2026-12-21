@@ -1,9 +1,18 @@
 const cellRange = document.querySelector('.cell-range');
 const colorPicker = document.querySelector('.color');
+let isMouseDown = false;
 
 generateGrid(16);
 cellRange.addEventListener('change', (e) => generateGrid(+e.target.value));
 colorPicker.addEventListener('change', resetCellOpacityData);
+
+// Global states to toggle user ability of painting
+document.addEventListener('mousedown', (e) => {
+  // Disables dragging
+  e.preventDefault();
+  isMouseDown = true;
+});
+document.addEventListener('mouseup', () => (isMouseDown = false));
 
 // Fills up grid container with cells x cells elements
 function generateGrid(cells) {
@@ -24,7 +33,12 @@ function generateGrid(cells) {
     cell.dataset.opacity = 0;
     cell.classList.add('cell');
 
-    cell.addEventListener('mouseover', changeCellColor);
+    cell.addEventListener('mouseover', (e) => {
+      // If mouse-1 button is held
+      if (isMouseDown) {
+        changeCellColor(e);
+      }
+    });
 
     cell.setAttribute(
       'style',
@@ -36,14 +50,16 @@ function generateGrid(cells) {
 }
 
 // Will be attached to mouseover event listener to color grid cell
-function changeCellColor() {
-  if (+this.dataset.opacity <= 1) {
-    let updatedOpacity = +this.dataset.opacity + 0.1;
-    this.dataset.opacity = updatedOpacity;
-    this.style.opacity = updatedOpacity;
+function changeCellColor(e) {
+  let element = e.target;
+
+  if (+element.dataset.opacity <= 1) {
+    let updatedOpacity = +element.dataset.opacity + 0.1;
+    element.dataset.opacity = updatedOpacity;
+    element.style.opacity = updatedOpacity;
   }
 
-  this.style.backgroundColor = colorPicker.value;
+  element.style.backgroundColor = colorPicker.value;
 }
 
 /* 
