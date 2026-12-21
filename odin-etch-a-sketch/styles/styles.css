@@ -2,9 +2,17 @@
   box-sizing: border-box;
 }
 
-.grid-container {
+.cell-container {
   border-radius: 2px;
   display: flex;
   outline: 3px solid blue;
   flex-wrap: wrap;
+}
+
+.cell-range-container,
+.color-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
 }
