@@ -2,11 +2,13 @@ const cellRange = document.querySelector('.cell-range');
 const colorPicker = document.querySelector('.color');
 let isMouseDown = false;
 
+// Initial grid
 generateGrid(16);
+// Select grid size in cells
 cellRange.addEventListener('change', (e) => generateGrid(+e.target.value));
 colorPicker.addEventListener('change', resetCellOpacityData);
 
-// Global states to toggle user ability of painting
+// Event to change global states of user ability of drawing
 document.addEventListener('mousedown', (e) => {
   // Disables dragging
   e.preventDefault();
@@ -53,6 +55,7 @@ function generateGrid(cells) {
 function changeCellColor(e) {
   let element = e.target;
 
+  // If don't have full opacity increase it by 0.1 each time user hovers on it
   if (+element.dataset.opacity <= 1) {
     let updatedOpacity = +element.dataset.opacity + 0.1;
     element.dataset.opacity = updatedOpacity;
