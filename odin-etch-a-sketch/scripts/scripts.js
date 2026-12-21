@@ -1,42 +1,46 @@
+const gridContainer = document.querySelector('.cell-container');
 const cellRange = document.querySelector('.cell-range');
 const colorPicker = document.querySelector('.color');
 let isMouseDown = false;
 
-// Initial grid
+// Initial grid.
 generateGrid(16);
-// Select grid size in cells
+// Event listener to select grid size in n cells with input-range.
 cellRange.addEventListener('change', (e) => generateGrid(+e.target.value));
 colorPicker.addEventListener('change', resetCellOpacityData);
 
-// Event to change global states of user ability of drawing
-document.addEventListener('mousedown', (e) => {
-  // Disables dragging
+/*
+Event to toggle global state for isMouseDown. 
+Is used so user can drawn only when he is hovering 
+over cell and holding mouse-1 button at same time.
+*/
+gridContainer.addEventListener('mousedown', (e) => {
+  // Disables dragging inside grid container.
   e.preventDefault();
   isMouseDown = true;
 });
 document.addEventListener('mouseup', () => (isMouseDown = false));
 
-// Fills up grid container with cells x cells elements
+// Fills up grid container with cells * cells elements.
 function generateGrid(cells) {
-  const gridContainer = document.querySelector('.cell-container');
-  const containerWidth = gridContainer.clientWidth; // Width of grid container
+  const containerWidth = gridContainer.clientWidth; // Width of grid container.
 
-  // Clear grid cells before assigning new grid cell size
+  // Clear grid cells before assigning new grid cell size.
   gridContainer.innerHTML = '';
 
   if (cells > 100 || cells <= 0 || !cells || isNaN(cells)) {
     cells = 50;
   }
 
-  // Create grid of cells x cells size
+  // Create grid of cells * cells size.
   for (let i = 0; i < cells * cells; i++) {
     let cell = document.createElement('div');
-    // Dataset value used to change opacity of cell
+    // Dataset value used to change opacity of cell.
     cell.dataset.opacity = 0;
     cell.classList.add('cell');
 
     cell.addEventListener('mouseover', (e) => {
-      // If mouse-1 button is held
+      // If mouse-1 button is held.
       if (isMouseDown) {
         changeCellColor(e);
       }
@@ -67,7 +71,7 @@ function changeCellColor(e) {
 
 /* 
 Reset cell opacity data after user changes color. 
-Attached to on change event listener to color picker input.
+Attached to change event listener on color picker input.
 */
 function resetCellOpacityData() {
   document.querySelectorAll('.cell').forEach((cell) => {
