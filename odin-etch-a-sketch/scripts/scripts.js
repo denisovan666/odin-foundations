@@ -5,7 +5,7 @@ let isMouseDown = false;
 
 // Initial grid.
 generateGrid(16);
-// Event listener to select grid size in n cells with input-range.
+// Event listener to select grid size in n cells with help of input-range html element.
 cellRange.addEventListener('change', (e) => generateGrid(+e.target.value));
 colorPicker.addEventListener('change', resetCellOpacityData);
 
@@ -15,17 +15,31 @@ Is used so user can drawn only when he is hovering
 over cell and holding mouse-1 button at same time.
 */
 gridContainer.addEventListener('mousedown', (e) => {
-  // Disables dragging inside grid container.
+  // Disables default dragging inside grid container.
   e.preventDefault();
+  e.stopPropagation();
   isMouseDown = true;
+  changeCellColor(e.target);
 });
+
+gridContainer.addEventListener('mouseover', (e) => {
+  // If mouse-1 button is held.
+  if (isMouseDown) {
+    changeCellColor(e.target);
+  }
+});
+
+/* 
+Attached to document, so when user releases mouse-1 outside div container 
+and drags cursor back to container it does not keep drawing.
+*/
 document.addEventListener('mouseup', () => (isMouseDown = false));
 
 // Fills up grid container with cells * cells elements.
 function generateGrid(cells) {
   const containerWidth = gridContainer.clientWidth; // Width of grid container.
 
-  // Clear grid cells before assigning new grid cell size.
+  // Clear grid cells before filling grid container with new cells.
   gridContainer.innerHTML = '';
 
   if (cells > 100 || cells <= 0 || !cells || isNaN(cells)) {
@@ -39,13 +53,6 @@ function generateGrid(cells) {
     cell.dataset.opacity = 0;
     cell.classList.add('cell');
 
-    cell.addEventListener('mouseover', (e) => {
-      // If mouse-1 button is held.
-      if (isMouseDown) {
-        changeCellColor(e);
-      }
-    });
-
     cell.setAttribute(
       'style',
       `border: 1px solid black; width: ${containerWidth / cells}px; height: ${containerWidth / cells}px;`,
@@ -56,9 +63,7 @@ function generateGrid(cells) {
 }
 
 // Will be attached to mouseover event listener to color grid cell
-function changeCellColor(e) {
-  let element = e.target;
-
+function changeCellColor(element) {
   // If don't have full opacity increase it by 0.1 each time user hovers on it
   if (+element.dataset.opacity <= 1) {
     let updatedOpacity = +element.dataset.opacity + 0.1;
