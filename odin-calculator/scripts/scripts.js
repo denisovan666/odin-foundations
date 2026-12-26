@@ -1,10 +1,6 @@
 const stateFlags = {
   isFirstOperand: true,
   isSecondOperand: false,
-  isDecimalPressed: false,
-  isPressedEqual: false,
-  isFirstNegative: false,
-  isSecondNegative: false,
 };
 
 // Will store values of user pressed operands and operators in calculator.
@@ -37,6 +33,8 @@ calculatorButtons.addEventListener('click', (e) => {
     getUserOperatorInput(target);
   } else if (target.classList.contains('ac')) {
     allClear();
+  } else if (target.classList.contains('del')) {
+    undoLastInput();
   }
 });
 
@@ -91,15 +89,20 @@ function getUserOperatorInput(e) {
 }
 
 function getUserNumberInput(e) {
+  /* 
+    If user presses number input after getting result and before pressing another
+    operand, clear result screen and start new equation.
+  */
   if (equationElements.currOperator === '=') {
     allClear();
   }
+  // If user is inputting first operand.
   if (stateFlags.isFirstOperand) {
-    // If user is inputting first operand.
-    // Uses values of each operand button stored in dataset-button.
+    // Uses values of each number button stored in dataset-button.
     equationElements.firstOperand += e.dataset.button;
     resultScreen.textContent = equationElements.firstOperand;
 
+    // If number all ready contains decimal point don't allow to input it any more.
     if (equationElements.firstOperand.includes('.')) {
       decimalButton.classList.remove('number');
     }
@@ -139,6 +142,20 @@ function allClear() {
 
   resultScreen.textContent = '0';
   decimalButton.classList.add('number');
+}
+
+function undoLastInput() {
+  // If user is inputting first element remove it's last digit if second remove it's last digit
+  if (stateFlags.isFirstOperand) {
+    equationElements.firstOperand = equationElements.firstOperand.slice(0, -1);
+  } else if (stateFlags.isSecondOperand) {
+    equationElements.secondOperand = equationElements.secondOperand.slice(
+      0,
+      -1,
+    );
+  }
+
+  resultScreen.textContent = resultScreen.textContent.slice(0, -1);
 }
 
 function calculateResult(e) {
