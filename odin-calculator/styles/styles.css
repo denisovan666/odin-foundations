@@ -38,6 +38,7 @@ body,
 
   height: 450px;
   width: 270px;
+  min-width: 270px;
   padding: 15px;
   outline: 1px solid var(--dark-blue);
 }
@@ -70,6 +71,15 @@ body,
   height: 100%;
   font-size: 2.3rem;
   padding: 1rem;
+  padding-top: 0px;
+}
+
+.equation {
+  font-size: 0.7rem;
+  color: gray;
+  padding-bottom: 0px;
+  padding-top: 1rem;
+  height: 50%;
 }
 
 hr {
