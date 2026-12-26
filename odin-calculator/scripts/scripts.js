@@ -39,41 +39,6 @@ calculatorButtons.addEventListener('click', (e) => {
   }
 });
 
-function operate(operator, a, b) {
-  let result;
-
-  a = parseFloat(a);
-  b = parseFloat(b);
-
-  if ((a === 0 || b === 0) && (operator === '/' || operator === '*')) {
-    return 'Infinity';
-  }
-
-  switch (operator) {
-    case '+':
-      result = a + b;
-      break;
-    case '-':
-      result = a - b;
-      break;
-    case '/':
-      result = a / b;
-      break;
-    case '*':
-      result = a * b;
-      break;
-    default:
-      return 'Error';
-  }
-
-  // Allow only two digits after decimal.
-  if (result.toString().includes('.')) {
-    return result.toFixed(2);
-  } else {
-    return result;
-  }
-}
-
 function getUserOperatorInput(e) {
   // Don't do any equations if user hasn't entered second operand.
   if (e.dataset.button === '=' && !equationElements.secondOperand) {
@@ -85,7 +50,7 @@ function getUserOperatorInput(e) {
   stateFlags.isFirstOperand = false;
   equationElements.currOperator = e.dataset.button;
 
-  calculateResult(e);
+  calculateResult();
 
   if (equationElements.currOperator === '=') {
     operatorValue.textContent = '';
@@ -135,6 +100,69 @@ function getUserNumberInput(e) {
   }
 }
 
+function calculateResult() {
+  /* 
+    If user presses operator after he has finished with second number input,
+    calculate the operation on two previous operands.
+  */
+  if (equationElements.secondOperand !== '') {
+    const result = operate(
+      equationElements.prevOperator,
+      equationElements.firstOperand,
+      equationElements.secondOperand,
+    );
+    resultScreen.textContent = result;
+
+    /*
+        If user presses operator again, use sum value of previous operation
+        as new first operand.
+      */
+    [equationElements.firstOperand, equationElements.secondOperand] = [
+      result,
+      '',
+    ];
+  } else {
+    resultScreen.textContent = `${parseFloat(equationElements.firstOperand)}`;
+  }
+
+  decimalButton.classList.add('number');
+}
+
+function operate(operator, a, b) {
+  let result;
+
+  a = parseFloat(a);
+  b = parseFloat(b);
+
+  if ((a === 0 || b === 0) && (operator === '/' || operator === '*')) {
+    return 'Infinity';
+  }
+
+  switch (operator) {
+    case '+':
+      result = a + b;
+      break;
+    case '-':
+      result = a - b;
+      break;
+    case '/':
+      result = a / b;
+      break;
+    case '*':
+      result = a * b;
+      break;
+    default:
+      return 'Error';
+  }
+
+  // Return only two digits after decimal.
+  if (result.toString().includes('.')) {
+    return result.toFixed(2);
+  } else {
+    return result;
+  }
+}
+
 function allClear() {
   for (let el in equationElements) {
     equationElements[el] = '';
@@ -166,36 +194,8 @@ function undoLastInput() {
 
   resultScreen.textContent = resultScreen.textContent.slice(0, -1);
 
-  if (resultScreen.textContent === '') {
+  if (resultScreen.textContent === '' || resultScreen.textContent === '-') {
     allClear();
     return;
   }
-}
-
-function calculateResult() {
-  /* 
-    If user presses operator after he has finished with second number input,
-    calculate the operation on two previous operands.
-  */
-  if (equationElements.secondOperand !== '') {
-    const result = operate(
-      equationElements.prevOperator,
-      equationElements.firstOperand,
-      equationElements.secondOperand,
-    );
-    resultScreen.textContent = result;
-
-    /*
-        If user presses operator again, use sum value of previous operation
-        as new first operand.
-      */
-    [equationElements.firstOperand, equationElements.secondOperand] = [
-      result,
-      '',
-    ];
-  } else {
-    resultScreen.textContent = `${parseFloat(equationElements.firstOperand)}`;
-  }
-
-  decimalButton.classList.add('number');
 }
