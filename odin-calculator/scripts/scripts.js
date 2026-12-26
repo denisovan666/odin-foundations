@@ -6,17 +6,18 @@ const stateFlags = {
 // Will store values of user pressed operands and operators in calculator.
 // First operand initial value is 0
 const equationElements = {
-  firstOperand: '',
+  firstOperand: '0',
   secondOperand: '',
   prevOperator: '',
   currOperator: '',
 };
 
-let resultScreen = document.querySelector('.result');
+let resultScreen = document.querySelector('.equation');
+let operatorValue = document.querySelector('.operator-value');
 const calculatorButtons = document.querySelector('.calculator-buttons');
 const decimalButton = document.querySelector('.decimal');
 
-// Event listener on all calculator button parent element
+// Event listener on all calculator buttons parent element
 calculatorButtons.addEventListener('click', (e) => {
   const target = e.target;
 
@@ -65,6 +66,7 @@ function operate(operator, a, b) {
       return 'Error';
   }
 
+  // Allow only two digits after decimal.
   if (result.toString().includes('.')) {
     return result.toFixed(2);
   } else {
@@ -74,18 +76,22 @@ function operate(operator, a, b) {
 
 function getUserOperatorInput(e) {
   // Don't do any equations if user hasn't entered second operand.
-  if (
-    (e.dataset.button === '=' && !equationElements.secondOperand) ||
-    !equationElements.firstOperand
-  ) {
+  if (e.dataset.button === '=' && !equationElements.secondOperand) {
     return;
   }
 
+  // If user have pressed operator change global flag of current operand.
   stateFlags.isSecondOperand = true;
   stateFlags.isFirstOperand = false;
   equationElements.currOperator = e.dataset.button;
 
   calculateResult(e);
+
+  if (equationElements.currOperator === '=') {
+    operatorValue.textContent = '';
+  } else {
+    operatorValue.textContent = equationElements.currOperator;
+  }
 }
 
 function getUserNumberInput(e) {
@@ -100,7 +106,7 @@ function getUserNumberInput(e) {
   if (stateFlags.isFirstOperand) {
     // Uses values of each number button stored in dataset-button.
     equationElements.firstOperand += e.dataset.button;
-    resultScreen.textContent = equationElements.firstOperand;
+    resultScreen.textContent = parseFloat(equationElements.firstOperand);
 
     // If number all ready contains decimal point don't allow to input it any more.
     if (equationElements.firstOperand.includes('.')) {
@@ -134,6 +140,8 @@ function allClear() {
     equationElements[el] = '';
   }
 
+  equationElements.firstOperand = '0';
+
   for (let flag in stateFlags) {
     flag === 'isFirstOperand'
       ? (stateFlags[flag] = true)
@@ -141,6 +149,7 @@ function allClear() {
   }
 
   resultScreen.textContent = '0';
+  operatorValue.textContent = '';
   decimalButton.classList.add('number');
 }
 
@@ -156,9 +165,14 @@ function undoLastInput() {
   }
 
   resultScreen.textContent = resultScreen.textContent.slice(0, -1);
+
+  if (resultScreen.textContent === '') {
+    allClear();
+    return;
+  }
 }
 
-function calculateResult(e) {
+function calculateResult() {
   /* 
     If user presses operator after he has finished with second number input,
     calculate the operation on two previous operands.
@@ -169,13 +183,8 @@ function calculateResult(e) {
       equationElements.firstOperand,
       equationElements.secondOperand,
     );
+    resultScreen.textContent = result;
 
-    // Concat new operator to end of result if curr operator isn equal sign.
-    if (e.dataset.button !== '=') {
-      resultScreen.textContent = result + ' ' + equationElements.currOperator;
-    } else {
-      resultScreen.textContent = result;
-    }
     /*
         If user presses operator again, use sum value of previous operation
         as new first operand.
@@ -185,7 +194,7 @@ function calculateResult(e) {
       '',
     ];
   } else {
-    resultScreen.textContent = `${equationElements.firstOperand} ${equationElements.currOperator}`;
+    resultScreen.textContent = `${parseFloat(equationElements.firstOperand)}`;
   }
 
   decimalButton.classList.add('number');
