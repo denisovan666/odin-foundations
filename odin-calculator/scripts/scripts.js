@@ -1,12 +1,7 @@
-const stateFlags = {
-  isFirstOperand: true,
-  isSecondOperand: false,
-};
-
 // Will store values of user pressed operands and operators in calculator.
 // First operand initial value is 0
 const equationElements = {
-  firstOperand: '0',
+  firstOperand: '',
   secondOperand: '',
   prevOperator: '',
   currOperator: '',
@@ -40,14 +35,13 @@ calculatorButtons.addEventListener('click', (e) => {
 });
 
 function getUserOperatorInput(e) {
-  // Don't do any equations if user hasn't entered second operand.
-  if (e.dataset.button === '=' && !equationElements.secondOperand) {
+  // Don't do any equations if user hasn't entered operands.
+  if (
+    (e.dataset.button === '=' && equationElements.secondOperand === '') ||
+    equationElements.firstOperand === ''
+  ) {
     return;
   }
-
-  // If user have pressed operator change global flag of current operand.
-  stateFlags.isSecondOperand = true;
-  stateFlags.isFirstOperand = false;
   equationElements.currOperator = e.dataset.button;
 
   calculateResult();
@@ -68,7 +62,10 @@ function getUserNumberInput(e) {
     allClear();
   }
   // If user is inputting first operand.
-  if (stateFlags.isFirstOperand) {
+  if (
+    equationElements.currOperator === '' &&
+    equationElements.secondOperand === ''
+  ) {
     // Uses values of each number button stored in dataset-button.
     equationElements.firstOperand += e.dataset.button;
     resultScreen.textContent = parseFloat(equationElements.firstOperand);
@@ -77,7 +74,7 @@ function getUserNumberInput(e) {
     if (equationElements.firstOperand.includes('.')) {
       decimalButton.classList.remove('number');
     }
-  } else if (stateFlags.isSecondOperand) {
+  } else {
     equationElements.secondOperand += e.dataset.button;
     resultScreen.textContent = equationElements.secondOperand;
 
@@ -168,13 +165,7 @@ function allClear() {
     equationElements[el] = '';
   }
 
-  equationElements.firstOperand = '0';
-
-  for (let flag in stateFlags) {
-    flag === 'isFirstOperand'
-      ? (stateFlags[flag] = true)
-      : (stateFlags[flag] = false);
-  }
+  equationElements.firstOperand = '';
 
   resultScreen.textContent = '0';
   operatorValue.textContent = '';
@@ -182,14 +173,15 @@ function allClear() {
 }
 
 function undoLastInput() {
-  // If user is inputting first element remove it's last digit if second remove it's last digit
-  if (stateFlags.isFirstOperand) {
-    equationElements.firstOperand = equationElements.firstOperand.slice(0, -1);
-  } else if (stateFlags.isSecondOperand) {
-    equationElements.secondOperand = equationElements.secondOperand.slice(
-      0,
-      -1,
-    );
+  // If there is no second operand that means that user is working with first number now
+  if (equationElements.secondOperand === '') {
+    equationElements.firstOperand = equationElements.firstOperand
+      .toString()
+      .slice(0, -1);
+  } else {
+    equationElements.secondOperand = equationElements.secondOperand
+      .toString()
+      .slice(0, -1);
   }
 
   resultScreen.textContent = resultScreen.textContent.slice(0, -1);
