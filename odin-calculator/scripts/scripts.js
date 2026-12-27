@@ -37,6 +37,9 @@ calculatorButtons.addEventListener('click', (e) => {
   } else if (target.classList.contains('del')) {
     undoLastInput();
   }
+
+  console.log(equationElements);
+  console.log(stateFlags);
 });
 
 function getUserOperatorInput(e) {
@@ -183,9 +186,9 @@ function allClear() {
 
 function undoLastInput() {
   // If user is inputting first element remove it's last digit if second remove it's last digit
-  if (stateFlags.isFirstOperand) {
+  if (equationElements.secondOperand === '') {
     equationElements.firstOperand = equationElements.firstOperand.slice(0, -1);
-  } else if (stateFlags.isSecondOperand) {
+  } else {
     equationElements.secondOperand = equationElements.secondOperand.slice(
       0,
       -1,
