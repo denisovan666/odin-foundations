@@ -32,9 +32,6 @@ calculatorButtons.addEventListener('click', (e) => {
   } else if (target.classList.contains('del')) {
     undoLastInput();
   }
-
-  console.log(equationElements);
-  console.log(stateFlags);
 });
 
 function getUserOperatorInput(e) {
